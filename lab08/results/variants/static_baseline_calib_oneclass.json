@@ -1,0 +1,19 @@
+{
+  "variant": "static_baseline_calib_oneclass",
+  "base": "baseline",
+  "method": "static int8",
+  "backend": "PyTorch int8 static FX (fbgemm)",
+  "test_acc": 0.9333,
+  "test_loss": 0.21653795928955077,
+  "agreement_with_fp32": 0.9943000078201294,
+  "params_fp32": 997434,
+  "size_mb": 0.9685306549072266,
+  "latency_b1_ms": 0.8348500123247504,
+  "latency_b1_p90_ms": 0.8939299936173484,
+  "latency_bbig_ms": 61.17314999573864,
+  "latency_bbig_p90_ms": 68.31853999465238,
+  "engine": "fbgemm",
+  "quantized_layers": "all conv + linear",
+  "calibration": "500 train images of class 0 (T-shirt) only",
+  "ablation": true
+}

@@ -1,0 +1,18 @@
+{
+  "variant": "static_distilled",
+  "base": "distilled",
+  "method": "static int8",
+  "backend": "PyTorch int8 static FX (fbgemm)",
+  "test_acc": 0.9144,
+  "test_loss": 0.2626007843017578,
+  "agreement_with_fp32": 0.9907000064849854,
+  "params_fp32": 98834,
+  "size_mb": 0.10675621032714844,
+  "latency_b1_ms": 1.4636500127380714,
+  "latency_b1_p90_ms": 1.5086599945789203,
+  "latency_bbig_ms": 28.83999999903608,
+  "latency_bbig_p90_ms": 31.92333999904804,
+  "engine": "fbgemm",
+  "quantized_layers": "all conv + linear",
+  "calibration": "500 random train images"
+}

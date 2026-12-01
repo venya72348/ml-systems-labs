@@ -1,0 +1,32 @@
+# Lab 8 configuration (quantization and export). Paths relative to lab08/.
+seed: 42
+
+data:                    # identical to Labs 3, 6, 7: Fashion-MNIST, 55k / 5k / 10k, split seed 42
+  root: ../data
+  val_size: 5000
+  split_seed: 42
+
+models:                  # reused from Lab 7, nothing is retrained
+  baseline: ../lab07/models/baseline.pt                 # ~1M-param CNN teacher, FP32
+  pruned: models/pruned_structured_0.5.pt   # copy of lab07/checkpoints/structured_0.5.pt (git-ignored there)
+  distilled: ../lab07/models/student_kd.pt              # 100k student trained with KD (T=4, alpha=0.5)
+
+manual_quant:
+  layers: [fc1, conv3]   # fc1 = 90% of all weights (headline tensor), conv3 = largest conv
+  bits: [8, 4, 2]
+
+quant:
+  engine: fbgemm         # Intel x86 CPU (i7-8750H). Apple Silicon / ARM would use qnnpack
+  calib_size: 500        # random training images, fixed seed, one no_grad pass
+  calib_seed: 42
+
+onnx:
+  opset: 17
+  check_batch: 256       # one test batch for the PyTorch-vs-ORT comparison
+  atol: 1.0e-4
+
+latency:                 # CPU only, same protocol for PyTorch and ONNX Runtime
+  threads: 6             # physical cores of the i7-8750H
+  warmup: 10
+  runs: 50
+  big_batch: 256         # the "typical batch" (same as Lab 7)

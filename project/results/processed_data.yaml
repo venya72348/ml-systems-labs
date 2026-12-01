@@ -1,0 +1,96 @@
+config:
+  seed: 42
+  dataset:
+    name: speech_commands
+    version: 2
+    url: http://download.tensorflow.org/data/speech_commands_v0.02.tar.gz
+    raw_dir: ../data/speech_commands
+    processed_dir: ../data/speech_commands_processed
+    sample_rate: 16000
+    clip_samples: 16000
+    keywords:
+    - true
+    - false
+    - up
+    - down
+    - left
+    - right
+    - true
+    - false
+    - stop
+    - go
+    unknown_ratio: 1.0
+    silence_ratio: 1.0
+    noise_split:
+    - 0.8
+    - 0.1
+    - 0.1
+  features:
+    n_mels: 40
+    n_fft: 480
+    hop: 160
+    f_min: 20
+    f_max: 7600
+    stats_clips: 3000
+  augment:
+    time_shift_ms: 100
+    noise_prob: 0.8
+    noise_gain_max: 0.1
+  model:
+    name: ds_cnn
+    channels: 64
+    blocks: 4
+    dropout: 0.2
+  train:
+    max_epochs: 40
+    patience: 6
+    batch_size: 256
+    lr: 0.003
+    weight_decay: 0.0001
+    label_smoothing: 0.1
+    num_workers: 4
+    amp: true
+  latency:
+    threads: 1
+    warmup: 10
+    runs: 50
+    big_batch: 32
+    big_threads: 6
+  constraints:
+    accuracy_min: 0.9
+    latency_ms_max: 50
+    size_mb_max: 5
+manifest_sha256: 986f001e18e0dfe9480403282ac83a4339a18644b02f3874a2ae686526fb40ca
+logmel_stats:
+  mean: -5.863786220550537
+  std: 4.945033550262451
+  clips: 3000
+  source: train only
+files:
+  noise_train.npy:
+    sha256: bd42b49e6639140d8908269263e20dd815c1445135b2cc15921a2267a4690004
+    bytes: 20449308
+  test_x.npy:
+    sha256: 1050f225601f45c2ddf0c194d600c79e4699de921a76bd13dc6dc6a0eed40f77
+    bytes: 104640128
+  test_y.npy:
+    sha256: eb5b7755d0fbdc20e0179cc97ce60286fe6127a06427d34cae1d766e35d51d9c
+    bytes: 26288
+  train_x.npy:
+    sha256: ad3a0d3ff4e6e83a8435fa64c9f8cac4f4cd3013d5798562f526a7e8ab2c9094
+    bytes: 783136128
+  train_y.npy:
+    sha256: f9b7da1354285c895a0d406ccbd47d241e018fdfd8f32670113e43ebd719954a
+    bytes: 195912
+  val_x.npy:
+    sha256: 7e8d3f0c6219a338b172f88d289755cce43810185b0d8e5b674926ff1bfaddd5
+    bytes: 92352128
+  val_y.npy:
+    sha256: 7dad2e9b37b957e68a69e5c7d3c1c636c5f459d4ccc2c80526e784ee5b791f50
+    bytes: 23216
+versions:
+  python: 3.11.8
+  numpy: 1.26.4
+  torch: 2.3.1+cu121
+  soundfile: 0.12.1
+  pandas: 2.2.2

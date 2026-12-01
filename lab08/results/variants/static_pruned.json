@@ -1,0 +1,18 @@
+{
+  "variant": "static_pruned",
+  "base": "pruned",
+  "method": "static int8",
+  "backend": "PyTorch int8 static FX (fbgemm)",
+  "test_acc": 0.9233,
+  "test_loss": 0.2212594467163086,
+  "agreement_with_fp32": 0.9937000274658203,
+  "params_fp32": 249890,
+  "size_mb": 0.2516059875488281,
+  "latency_b1_ms": 0.6268500001169741,
+  "latency_b1_p90_ms": 1.4060600224183872,
+  "latency_bbig_ms": 29.104999994160607,
+  "latency_bbig_p90_ms": 31.627799983834848,
+  "engine": "fbgemm",
+  "quantized_layers": "all conv + linear",
+  "calibration": "500 random train images"
+}

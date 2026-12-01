@@ -1,0 +1,13 @@
+{
+  "variant": "ort_int8_baseline",
+  "base": "baseline",
+  "method": "static int8 (ORT QDQ)",
+  "backend": "ONNX Runtime CPU (int8 QDQ)",
+  "calibration": "500 random train images, MinMax",
+  "test_acc": 0.9254,
+  "size_mb": 0.9651193618774414,
+  "latency_b1_ms": 0.20474998746067286,
+  "latency_b1_p90_ms": 0.22573001624550673,
+  "latency_bbig_ms": 38.71229999640491,
+  "latency_bbig_p90_ms": 42.80039000150282
+}

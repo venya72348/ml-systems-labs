@@ -7,3 +7,7 @@ mlruns/
 checkpoints/
 outputs/
 emissions.csv
+
+# Lab 8: regenerable model binaries (sizes are recorded in results/variants/*.json)
+lab08/results/models/
+lab08/results/onnx/

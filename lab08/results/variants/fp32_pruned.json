@@ -1,0 +1,16 @@
+{
+  "variant": "fp32_pruned",
+  "base": "pruned",
+  "method": "fp32",
+  "backend": "PyTorch FP32 (CPU, MKL/oneDNN)",
+  "test_acc": 0.9262,
+  "test_loss": 0.22008639221191406,
+  "agreement_with_fp32": 1.0,
+  "params_fp32": 249890,
+  "size_mb": 0.9567718505859375,
+  "latency_b1_ms": 0.8441499958280474,
+  "latency_b1_p90_ms": 1.0830200102645904,
+  "latency_bbig_ms": 72.66365000396036,
+  "latency_bbig_p90_ms": 80.45732999453321,
+  "engine": "fbgemm"
+}

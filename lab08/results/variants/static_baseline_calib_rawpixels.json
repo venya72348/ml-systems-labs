@@ -1,0 +1,19 @@
+{
+  "variant": "static_baseline_calib_rawpixels",
+  "base": "baseline",
+  "method": "static int8",
+  "backend": "PyTorch int8 static FX (fbgemm)",
+  "test_acc": 0.4245,
+  "test_loss": 3.260757080078125,
+  "agreement_with_fp32": 0.4277999997138977,
+  "params_fp32": 997434,
+  "size_mb": 0.96856689453125,
+  "latency_b1_ms": 0.81490000593476,
+  "latency_b1_p90_ms": 1.039949999540113,
+  "latency_bbig_ms": 62.69544998940546,
+  "latency_bbig_p90_ms": 67.32042000803631,
+  "engine": "fbgemm",
+  "quantized_layers": "all conv + linear",
+  "calibration": "the same 500 images NOT normalised (0..255)",
+  "ablation": true
+}

@@ -1,0 +1,24 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "cpu_logical": 12,
+  "cpu_physical": 6,
+  "ram_gb": 15.9,
+  "python": "3.11.8",
+  "torch": "2.3.1+cu121",
+  "torch_threads": 6,
+  "quantized_engine": "fbgemm",
+  "supported_engines": [
+    "none",
+    "onednn",
+    "x86",
+    "fbgemm"
+  ],
+  "onnx": "1.16.1",
+  "onnxruntime": "1.18.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "engine_used": "fbgemm"
+}

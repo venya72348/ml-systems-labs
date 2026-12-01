@@ -1,0 +1,21 @@
+{
+  "variant": "ort_distilled",
+  "base": "distilled",
+  "method": "fp32 ONNX",
+  "backend": "ONNX Runtime CPU (FP32)",
+  "opset": 17,
+  "ir_version": 8,
+  "dynamic_batch": true,
+  "checker": "passed (full_check)",
+  "max_abs_diff": 7.62939453125e-06,
+  "pred_agreement_batch": 1.0,
+  "check_batch": 256,
+  "test_acc": 0.9155,
+  "size_mb": 0.37868404388427734,
+  "params_fp32": 98834,
+  "latency_b1_ms": 0.11109998740721494,
+  "latency_b1_p90_ms": 0.12285000120755285,
+  "latency_bbig_ms": 18.213850009487942,
+  "latency_bbig_p90_ms": 19.935929981875233,
+  "dynamic_batch_ok": true
+}

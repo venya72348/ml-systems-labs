@@ -1,0 +1,62 @@
+# Individual project: on-device keyword spotting (Google Speech Commands v2, 12 classes).
+# Paths relative to project/.  Data pipeline:  python project/src/data_pipeline.py
+#                              Train + eval:   python project/src/train.py
+seed: 42
+
+dataset:
+  name: speech_commands
+  version: 2
+  url: http://download.tensorflow.org/data/speech_commands_v0.02.tar.gz
+  raw_dir: ../data/speech_commands              # extracted archive (git-ignored)
+  processed_dir: ../data/speech_commands_processed   # int16 arrays (git-ignored, ~1.4 GB)
+  sample_rate: 16000
+  clip_samples: 16000                           # 1 s; shorter clips are zero-padded at the end
+  keywords: ["yes", "no", "up", "down", "left", "right", "on", "off", "stop", "go"]   # quoted: YAML 1.1 reads bare yes/no/on/off as booleans
+  # "unknown" = every other word. It is ~2x all keywords together, so it is subsampled per split
+  # to the mean keyword-class size (seeded) - the standard 12-class benchmark proportions.
+  unknown_ratio: 1.0                            # x mean keyword count per split
+  silence_ratio: 1.0                            # silence clips per split, x mean keyword count
+  # silence: 1 s crops of the _background_noise_ files. Each file is cut in time 80/10/10 into
+  # train/val/test regions so no noise sample appears in two splits.
+  noise_split: [0.8, 0.1, 0.1]
+
+features:                                       # computed inside the model (part of measured latency)
+  n_mels: 40
+  n_fft: 480                                    # 30 ms window
+  hop: 160                                      # 10 ms hop -> 101 frames
+  f_min: 20
+  f_max: 7600
+  stats_clips: 3000                             # train clips used for the global log-mel mean / std
+
+augment:                                        # train only, done in DataLoader workers
+  time_shift_ms: 100
+  noise_prob: 0.8
+  noise_gain_max: 0.1
+
+model:
+  name: ds_cnn
+  channels: 64
+  blocks: 4
+  dropout: 0.2
+
+train:
+  max_epochs: 40
+  patience: 6                                   # early stopping on val accuracy
+  batch_size: 256
+  lr: 0.003                                     # AdamW + cosine
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  num_workers: 4
+  amp: true
+
+latency:                                        # proposal: CPU, 1 thread, batch 1, features included
+  threads: 1
+  warmup: 10
+  runs: 50
+  big_batch: 32
+  big_threads: 6
+
+constraints:
+  accuracy_min: 0.90
+  latency_ms_max: 50
+  size_mb_max: 5

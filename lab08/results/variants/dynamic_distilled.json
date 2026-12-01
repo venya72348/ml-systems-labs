@@ -1,0 +1,17 @@
+{
+  "variant": "dynamic_distilled",
+  "base": "distilled",
+  "method": "dynamic int8",
+  "backend": "PyTorch int8 dynamic (fbgemm)",
+  "test_acc": 0.9159,
+  "test_loss": 0.2627610397338867,
+  "agreement_with_fp32": 0.9954000115394592,
+  "params_fp32": 98834,
+  "size_mb": 0.165863037109375,
+  "latency_b1_ms": 1.172250005765818,
+  "latency_b1_p90_ms": 1.4104400121141225,
+  "latency_bbig_ms": 68.1017500028247,
+  "latency_bbig_p90_ms": 76.18649999785703,
+  "engine": "fbgemm",
+  "quantized_layers": "Linear (fc1, fc2)"
+}

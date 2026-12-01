@@ -1,0 +1,4 @@
+base,opset,checker,check_batch,max_abs_diff,pred_agreement_batch,dynamic_batch_ok,test_acc
+baseline,17,passed (full_check),256,5.7220458984375e-06,1.0,True,0.9322
+pruned,17,passed (full_check),256,5.7220458984375e-06,1.0,True,0.9262
+distilled,17,passed (full_check),256,7.62939453125e-06,1.0,True,0.9155
