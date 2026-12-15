@@ -33,3 +33,6 @@ lab10/results/locust/*_failures.csv
 lab10/results/locust/warmup_*
 # KWS project: regenerable run logs (rebuilt by data_pipeline.py / train.py)
 project/results/*.log
+
+# Lab 11: regenerable fine-tuned models (fgsm.py, ~3.8 MB each) and the cached Adult download
+lab11/models/

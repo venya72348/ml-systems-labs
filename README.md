@@ -45,6 +45,12 @@ pytest lab10/tests                   # the tests that CI runs (.github/workflows
 uvicorn app:app --app-dir lab10/src --port 8010     # run the service
 ```
 
+## Lab 11 (robust, secure and responsible AI)
+
+```
+python lab11/src/run_all.py          # Lab 11: corruptions, FGSM + adversarial training, Adult fairness; see lab11/README.md
+```
+
 ## Individual project: keyword spotting (Speech Commands v2)
 
 ```
@@ -52,6 +58,7 @@ pip install torchaudio==2.3.1+cu121 --index-url https://download.pytorch.org/whl
 python project/src/data_pipeline.py  # download/extract the dataset first, see project/README.md
 python project/src/train.py          # trains the DS-CNN baseline (GPU + AMP), writes project/results/metrics.json
 python project/src/bench.py          # Lab 9 protocol latency vs the proposal constraints
-uvicorn serve:app --app-dir project/src --port 8020   # deployed prototype (Lab 10 milestone)
+python project/src/robustness.py     # Lab 11 hardening: corruption test + error slices, see project/HARDENING.md
+uvicorn serve:app --app-dir project/src --port 8020   # deployed prototype (serves the hardened model)
 pytest project/tests
 ```
