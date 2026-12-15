@@ -1,0 +1,61 @@
+{
+  "peaks": {
+    "peak_flops_base": 422400000000.00006,
+    "peak_flops_turbo": 748800000000.0,
+    "peak_bw": 41800000000.0,
+    "ridge_base": 10.105263157894738,
+    "ridge_turbo": 17.913875598086126
+  },
+  "published": {
+    "matmul_sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "matmul_reps": 30,
+    "add_sizes": [
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      33554432
+    ],
+    "add_reps": 30,
+    "cores": 6,
+    "base_ghz": 2.2,
+    "turbo_all_core_ghz": 3.9,
+    "flops_per_cycle_fp32": 32,
+    "mem_bw_gbs": 41.8,
+    "l3_mb": 9
+  },
+  "repeats": 3,
+  "process_priority": "128",
+  "conditions": {
+    "time": "2026-12-15 15:18:43",
+    "ac_power": true,
+    "battery_percent": 100,
+    "power_plan": "\u2021\u040e\u00a0\u00ab\u00a0\u00ad\u0431\u00ae\u045e\u00a0\u00ad\u0401\u00a9",
+    "cpu_load_percent_1s_before": 25.3,
+    "cpu_freq_mhz_current": 2208.0,
+    "cpu_freq_mhz_max": 2208.0,
+    "ram_used_percent": 62.6,
+    "torch_threads": 6
+  },
+  "conditions_at_end": {
+    "time": "2026-12-15 15:19:47",
+    "ac_power": true,
+    "battery_percent": 100,
+    "power_plan": "\u2021\u040e\u00a0\u00ab\u00a0\u00ad\u0431\u00ae\u045e\u00a0\u00ad\u0401\u00a9",
+    "cpu_load_percent_1s_before": 14.2,
+    "cpu_freq_mhz_current": 2208.0,
+    "cpu_freq_mhz_max": 2208.0,
+    "ram_used_percent": 66.2,
+    "torch_threads": 6
+  },
+  "best_matmul_gflop_s": 219.52519248926092,
+  "best_add_gb_s": 64.39566859692822,
+  "add_gb_s_largest": 7.4245119246464775
+}

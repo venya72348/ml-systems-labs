@@ -1,0 +1,261 @@
+{
+ "platform": "Windows-10-10.0.19045-SP0",
+ "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+ "cpu_logical": 12,
+ "cpu_physical": 6,
+ "ram_gb": 15.9,
+ "python": "3.11.8",
+ "torch": "2.3.1+cu121",
+ "torch_threads": 6,
+ "onnx": "1.16.1",
+ "onnxruntime": "1.18.0",
+ "ort_providers": [
+  "AzureExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "numpy": "1.26.4",
+ "machine": "AMD64",
+ "mkl_available": true,
+ "mkldnn_available": true,
+ "torch_parallel_info": [
+  "ATen/Parallel:",
+  "at::get_num_threads() : 6",
+  "at::get_num_interop_threads() : 12",
+  "OpenMP 2019",
+  "omp_get_max_threads() : 6",
+  "Intel(R) oneAPI Math Kernel Library Version 2021.4-Product Build 20210904 for Intel(R) 64 architecture applications",
+  "mkl_get_max_threads() : 6",
+  "Intel(R) MKL-DNN v3.3.6 (Git Hash 86e6af5974177e513fd3fee58425e1063e7f1361)"
+ ],
+ "conditions_at_start": {
+  "time": "2026-12-15 15:13:38",
+  "ac_power": true,
+  "battery_percent": 99,
+  "power_plan": "‡Ў « ­б®ў ­Ё©",
+  "cpu_load_percent_1s_before": 16.8,
+  "cpu_freq_mhz_current": 2208.0,
+  "cpu_freq_mhz_max": 2208.0,
+  "ram_used_percent": 58.8,
+  "torch_threads": 6
+ },
+ "process_priority": "128",
+ "load_checks": [
+  {
+   "step": "latency.py",
+   "time": "2026-12-15 15:13:31",
+   "window_s": 3.0,
+   "total_cpu_percent": 31.5,
+   "msmpeng_cpu_percent": 1.5,
+   "top_processes": [
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 20.8
+    },
+    {
+     "name": "copilotapp.exe",
+     "cpu_percent": 3.2
+    },
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 2.6
+    },
+    {
+     "name": "MsMpEng.exe",
+     "cpu_percent": 1.5
+    },
+    {
+     "name": "python.exe",
+     "cpu_percent": 1.1
+    }
+   ],
+   "ac_power": true,
+   "quiet": false
+  },
+  {
+   "step": "batch_throughput.py",
+   "time": "2026-12-15 15:14:41",
+   "window_s": 3.0,
+   "total_cpu_percent": 21.1,
+   "msmpeng_cpu_percent": 0.0,
+   "top_processes": [
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 16.2
+    },
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 2.9
+    },
+    {
+     "name": "python.exe",
+     "cpu_percent": 1.1
+    },
+    {
+     "name": "dwm.exe",
+     "cpu_percent": 1.0
+    },
+    {
+     "name": "System",
+     "cpu_percent": 0.4
+    }
+   ],
+   "ac_power": true,
+   "quiet": false
+  },
+  {
+   "step": "threads.py",
+   "time": "2026-12-15 15:16:14",
+   "window_s": 3.0,
+   "total_cpu_percent": 1.3,
+   "msmpeng_cpu_percent": 0.0,
+   "top_processes": [
+    {
+     "name": "python.exe",
+     "cpu_percent": 0.8
+    },
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 0.7
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 0.2
+    },
+    {
+     "name": "dwm.exe",
+     "cpu_percent": 0.2
+    },
+    {
+     "name": "System",
+     "cpu_percent": 0.1
+    }
+   ],
+   "ac_power": true,
+   "quiet": true
+  },
+  {
+   "step": "roofline.py",
+   "time": "2026-12-15 15:18:34",
+   "window_s": 3.0,
+   "total_cpu_percent": 32.2,
+   "msmpeng_cpu_percent": 0.4,
+   "top_processes": [
+    {
+     "name": "Telegram.exe",
+     "cpu_percent": 12.1
+    },
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 3.6
+    },
+    {
+     "name": "chrome.exe",
+     "cpu_percent": 2.4
+    },
+    {
+     "name": "dwm.exe",
+     "cpu_percent": 2.1
+    },
+    {
+     "name": "python.exe",
+     "cpu_percent": 1.9
+    }
+   ],
+   "ac_power": true,
+   "quiet": false
+  },
+  {
+   "step": "compare_ort.py",
+   "time": "2026-12-15 15:19:53",
+   "window_s": 3.0,
+   "total_cpu_percent": 3.8,
+   "msmpeng_cpu_percent": 0.0,
+   "top_processes": [
+    {
+     "name": "python.exe",
+     "cpu_percent": 0.9
+    },
+    {
+     "name": "dwm.exe",
+     "cpu_percent": 0.9
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 0.6
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 0.5
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 0.3
+    }
+   ],
+   "ac_power": true,
+   "quiet": true
+  },
+  {
+   "step": "energy.py",
+   "time": "2026-12-15 15:20:10",
+   "window_s": 3.0,
+   "total_cpu_percent": 3.4,
+   "msmpeng_cpu_percent": 0.0,
+   "top_processes": [
+    {
+     "name": "ide.exe",
+     "cpu_percent": 1.3
+    },
+    {
+     "name": "python.exe",
+     "cpu_percent": 0.8
+    },
+    {
+     "name": "dwm.exe",
+     "cpu_percent": 0.6
+    },
+    {
+     "name": "svchost.exe",
+     "cpu_percent": 0.6
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 0.3
+    }
+   ],
+   "ac_power": true,
+   "quiet": true
+  },
+  {
+   "step": "threads.py (re-run, one process per point)",
+   "time": "2026-12-15 15:23:58",
+   "window_s": 3.0,
+   "total_cpu_percent": 31.5,
+   "msmpeng_cpu_percent": 0.5,
+   "top_processes": [
+    {
+     "name": "ide.exe",
+     "cpu_percent": 11.0
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 4.0
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 3.0
+    },
+    {
+     "name": "explorer.exe",
+     "cpu_percent": 2.3
+    },
+    {
+     "name": "ide.exe",
+     "cpu_percent": 1.2
+    }
+   ],
+   "ac_power": true,
+   "quiet": false
+  }
+ ]
+}
