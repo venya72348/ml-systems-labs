@@ -1,0 +1,37 @@
+# Lab 11 configuration (robust, secure and responsible AI). Paths relative to lab11/.
+seed: 42
+
+data:                    # identical to Labs 3, 6-10: Fashion-MNIST, 55k / 5k / 10k, split seed 42
+  root: ../data
+  val_size: 5000
+  split_seed: 42
+  mean: 0.2860           # training normalisation; applied INSIDE the wrapped model (attacks work in [0, 1])
+  std: 0.3530
+
+models:
+  baseline: ../lab07/models/baseline.pt     # Lab 7 FP32 CNN, 93.22% test (Labs 8-10 model)
+  clean_ft: models/clean_ft.pt              # task 2: fine-tuned on clean data (git-ignored, regenerable)
+  adv_ft: models/adv_ft.pt                  # task 2: fine-tuned with 50% clean + 50% FGSM (git-ignored)
+
+corruptions:             # task 1, applied to the 10k test set, clipped to [0, 1]
+  noise_sigma: [0.0, 0.05, 0.1, 0.2]        # additive Gaussian, fixed seed
+  noise_seed: 0
+  blur_radius: [0, 1, 2]                    # PIL ImageFilter.GaussianBlur on the uint8 images
+  brightness: [0.5, 0.75, 1.0, 1.25, 1.5]   # x * factor
+
+fgsm:                    # task 2
+  eps: [0.0, 0.01, 0.02, 0.05, 0.1]
+  train_eps: 0.03
+  adv_fraction: 0.5      # each batch: first half clean, second half FGSM from the current model
+  epochs: 5              # same recipe for the clean and the adversarial run: fine-tune from the baseline
+  batch_size: 128
+  lr: 0.0003             # Adam + cosine over the epochs
+
+fairness:                # task 3, UCI Adult via sklearn.datasets.fetch_openml("adult", version=2)
+  data_home: ../data/openml
+  sensitive: [sex, race]                   # evaluation only, never model features
+  drop: [fnlwgt, education]                # census sampling weight; education duplicates education-num
+  test_size: 0.3
+  val_size: 0.2                            # of the training part; thresholds are chosen here, not on test
+  threshold: 0.5
+  min_group_n: 100                         # smaller groups are flagged low-confidence

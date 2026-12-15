@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "model": "baseline",
+      "eps": 0.0,
+      "accuracy": 0.9322
+    },
+    {
+      "model": "baseline",
+      "eps": 0.01,
+      "accuracy": 0.787
+    },
+    {
+      "model": "baseline",
+      "eps": 0.02,
+      "accuracy": 0.6302
+    },
+    {
+      "model": "baseline",
+      "eps": 0.05,
+      "accuracy": 0.3625
+    },
+    {
+      "model": "baseline",
+      "eps": 0.1,
+      "accuracy": 0.1681
+    },
+    {
+      "model": "clean_ft",
+      "eps": 0.0,
+      "accuracy": 0.9317
+    },
+    {
+      "model": "clean_ft",
+      "eps": 0.01,
+      "accuracy": 0.7709
+    },
+    {
+      "model": "clean_ft",
+      "eps": 0.02,
+      "accuracy": 0.6042
+    },
+    {
+      "model": "clean_ft",
+      "eps": 0.05,
+      "accuracy": 0.3718
+    },
+    {
+      "model": "clean_ft",
+      "eps": 0.1,
+      "accuracy": 0.2043
+    },
+    {
+      "model": "adv_ft",
+      "eps": 0.0,
+      "accuracy": 0.922
+    },
+    {
+      "model": "adv_ft",
+      "eps": 0.01,
+      "accuracy": 0.8861
+    },
+    {
+      "model": "adv_ft",
+      "eps": 0.02,
+      "accuracy": 0.8509
+    },
+    {
+      "model": "adv_ft",
+      "eps": 0.05,
+      "accuracy": 0.7371
+    },
+    {
+      "model": "adv_ft",
+      "eps": 0.1,
+      "accuracy": 0.5025
+    }
+  ],
+  "train_info": {
+    "clean_ft": {
+      "init": "lab07/models/baseline.pt",
+      "adversarial": false,
+      "epochs": 5,
+      "lr": 0.0003,
+      "batch_size": 128,
+      "train_eps": null,
+      "adv_fraction": 0.0,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.07453962062055415,
+          "val_acc": 0.9216,
+          "epoch_time_s": 14.423327700002119
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.05811464413241907,
+          "val_acc": 0.9286,
+          "epoch_time_s": 10.399647600017488
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.04297590537504716,
+          "val_acc": 0.9298,
+          "epoch_time_s": 10.364089499984402
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.029382580905610866,
+          "val_acc": 0.9356,
+          "epoch_time_s": 10.442771599977277
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.021879396277530626,
+          "val_acc": 0.9366,
+          "epoch_time_s": 10.425142900028732
+        }
+      ],
+      "train_time_s": 56.05542549997335,
+      "device": "NVIDIA GeForce GTX 1050 Ti"
+    },
+    "adv_ft": {
+      "init": "lab07/models/baseline.pt",
+      "adversarial": true,
+      "epochs": 5,
+      "lr": 0.0003,
+      "batch_size": 128,
+      "train_eps": 0.03,
+      "adv_fraction": 0.5,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.36609881527207117,
+          "val_acc": 0.9144,
+          "epoch_time_s": 15.267841699998826
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2823386561133645,
+          "val_acc": 0.9162,
+          "epoch_time_s": 14.482516899995971
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2545872458891435,
+          "val_acc": 0.9202,
+          "epoch_time_s": 14.53891930001555
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.23389830252907493,
+          "val_acc": 0.9206,
+          "epoch_time_s": 15.073859500000253
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.22012336472923105,
+          "val_acc": 0.9226,
+          "epoch_time_s": 15.686409300018568
+        }
+      ],
+      "train_time_s": 75.05042719998164,
+      "device": "NVIDIA GeForce GTX 1050 Ti"
+    }
+  },
+  "attack": "FGSM, white-box, untargeted, on the 10k test set, [0,1] pixels, eps in pixel units",
+  "device": "cuda"
+}

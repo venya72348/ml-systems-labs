@@ -1,0 +1,13 @@
+model,corruption,param,severity,accuracy
+adv_ft,gaussian_noise,sigma,0.0,0.922
+adv_ft,gaussian_noise,sigma,0.05,0.916
+adv_ft,gaussian_noise,sigma,0.1,0.9108
+adv_ft,gaussian_noise,sigma,0.2,0.788
+adv_ft,blur,radius,0.0,0.922
+adv_ft,blur,radius,1.0,0.8582
+adv_ft,blur,radius,2.0,0.5556
+adv_ft,brightness,factor,0.5,0.8667
+adv_ft,brightness,factor,0.75,0.9106
+adv_ft,brightness,factor,1.0,0.922
+adv_ft,brightness,factor,1.25,0.9189
+adv_ft,brightness,factor,1.5,0.9151
