@@ -44,6 +44,9 @@ def find_meta_files():
     files = list_repo_files(REPO, repo_type="dataset")
     uk = [f for f in files if re.search(r"(^|[/_.-])uk([/_.-]|$)", f)]
     meta = [f for f in uk if f.endswith((".csv", ".tsv", ".json", ".jsonl"))]
+    # the current mirror ships the split CSVs as one small archive (data/splits/uk/splits.tar.gz, ~1.4 MB);
+    # audio archives (data/wav/..., data/opus/...) are never selected
+    meta += [f for f in uk if "/splits/" in f and f.endswith(".tar.gz")]
     if not meta:
         print("No Ukrainian metadata files found automatically. Ukrainian files in the repo:")
         for f in uk[:100]:
@@ -55,7 +58,23 @@ def find_meta_files():
 def download(files):
     from huggingface_hub import hf_hub_download
     CACHE.mkdir(parents=True, exist_ok=True)
-    return [Path(hf_hub_download(REPO, f, repo_type="dataset", local_dir=CACHE)) for f in files]
+    out = []
+    for f in files:
+        p = Path(hf_hub_download(REPO, f, repo_type="dataset", local_dir=CACHE))
+        out += extract(p) if p.name.endswith(".tar.gz") else [p]
+    return out
+
+
+def extract(archive):
+    """Unpack only the metadata files of a split archive into its own folder (tarfile 'data' filter:
+    no absolute paths, links or files outside the target)."""
+    import tarfile
+    dest = archive.parent / (archive.name[: -len(".tar.gz")] + "_extracted")
+    dest.mkdir(exist_ok=True)
+    with tarfile.open(archive, "r:gz") as tar:
+        members = [m for m in tar.getmembers() if m.isfile() and m.name.endswith((".csv", ".tsv", ".json", ".jsonl"))]
+        tar.extractall(dest, members=members, filter="data")
+    return sorted(p for p in dest.rglob("*") if p.is_file())
 
 
 def load_meta(paths):

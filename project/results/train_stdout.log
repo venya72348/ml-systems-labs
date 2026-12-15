@@ -1,25 +1,50 @@
-epoch 1/40 loss 1.7747 train_acc 0.4692 val_acc 0.7093 (83.1s)
-epoch 2/40 loss 1.1231 train_acc 0.7993 val_acc 0.8486 (18.8s)
-epoch 3/40 loss 0.9066 train_acc 0.8798 val_acc 0.8974 (18.9s)
-epoch 4/40 loss 0.8418 train_acc 0.9000 val_acc 0.9165 (19.1s)
-epoch 5/40 loss 0.7989 train_acc 0.9172 val_acc 0.9106 (19.6s)
-epoch 6/40 loss 0.7802 train_acc 0.9234 val_acc 0.9255 (20.3s)
-epoch 7/40 loss 0.7588 train_acc 0.9311 val_acc 0.9397 (21.9s)
-epoch 8/40 loss 0.7486 train_acc 0.9334 val_acc 0.9248 (35.1s)
-epoch 9/40 loss 0.7401 train_acc 0.9375 val_acc 0.9252 (40.5s)
-epoch 10/40 loss 0.7288 train_acc 0.9426 val_acc 0.9362 (43.8s)
-epoch 11/40 loss 0.7231 train_acc 0.9433 val_acc 0.9463 (46.4s)
-epoch 12/40 loss 0.7135 train_acc 0.9481 val_acc 0.9314 (48.7s)
-epoch 13/40 loss 0.7075 train_acc 0.9497 val_acc 0.9414 (51.2s)
-epoch 14/40 loss 0.7055 train_acc 0.9505 val_acc 0.9116 (47.0s)
-epoch 15/40 loss 0.6999 train_acc 0.9524 val_acc 0.9411 (53.7s)
-epoch 16/40 loss 0.6950 train_acc 0.9551 val_acc 0.9155 (59.2s)
-epoch 17/40 loss 0.6911 train_acc 0.9567 val_acc 0.9470 (50.9s)
-epoch 18/40 loss 0.6869 train_acc 0.9576 val_acc 0.9456 (56.3s)
-epoch 19/40 loss 0.6815 train_acc 0.9589 val_acc 0.9456 (50.0s)
-epoch 20/40 loss 0.6801 train_acc 0.9603 val_acc 0.9487 (54.1s)
-epoch 21/40 loss 0.6763 train_acc 0.9616 val_acc 0.9487 (59.5s)
-epoch 22/40 loss 0.6715 train_acc 0.9633 val_acc 0.9546 (55.1s)
-epoch 23/40 loss 0.6733 train_acc 0.9632 val_acc 0.9401 (58.7s)
-epoch 24/40 loss 0.6674 train_acc 0.9656 val_acc 0.9563 (47.6s)
-epoch 25/40 loss 0.6661 train_acc 0.9667 val_acc 0.9411 (52.3s)
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+epoch 1/40 loss 1.8809 train_acc 0.4680 val_acc 0.7214 (115.7s)
+epoch 2/40 loss 1.0840 train_acc 0.8310 val_acc 0.8485 (30.0s)
+epoch 3/40 loss 0.9246 train_acc 0.8819 val_acc 0.8753 (29.1s)
+epoch 4/40 loss 0.8626 train_acc 0.9052 val_acc 0.9190 (33.1s)
+epoch 5/40 loss 0.8273 train_acc 0.9173 val_acc 0.9192 (31.0s)
+epoch 6/40 loss 0.8050 train_acc 0.9229 val_acc 0.9172 (30.3s)
+epoch 7/40 loss 0.7882 train_acc 0.9281 val_acc 0.8877 (31.5s)
+epoch 8/40 loss 0.7776 train_acc 0.9325 val_acc 0.9323 (32.2s)
+epoch 9/40 loss 0.7694 train_acc 0.9343 val_acc 0.9160 (31.9s)
+epoch 10/40 loss 0.7603 train_acc 0.9371 val_acc 0.9334 (30.8s)
+epoch 11/40 loss 0.7532 train_acc 0.9383 val_acc 0.9332 (32.0s)
+epoch 12/40 loss 0.7472 train_acc 0.9406 val_acc 0.9325 (32.4s)
+epoch 13/40 loss 0.7401 train_acc 0.9435 val_acc 0.9307 (33.6s)
+epoch 14/40 loss 0.7339 train_acc 0.9450 val_acc 0.9383 (34.1s)
+epoch 15/40 loss 0.7325 train_acc 0.9460 val_acc 0.9377 (31.9s)
+epoch 16/40 loss 0.7255 train_acc 0.9486 val_acc 0.9503 (31.1s)
+epoch 17/40 loss 0.7206 train_acc 0.9506 val_acc 0.9413 (31.0s)
+epoch 18/40 loss 0.7151 train_acc 0.9526 val_acc 0.9449 (31.3s)
+epoch 19/40 loss 0.7138 train_acc 0.9534 val_acc 0.9500 (31.3s)
+epoch 20/40 loss 0.7120 train_acc 0.9545 val_acc 0.9395 (32.7s)
+epoch 21/40 loss 0.7087 train_acc 0.9547 val_acc 0.9480 (33.4s)
+epoch 22/40 loss 0.7060 train_acc 0.9556 val_acc 0.9446 (32.3s)
+early stop: no val improvement for 6 epochs (best 0.9503 @ 16)
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{'test_accuracy': 0.9502864157119476, 'test_macro_f1': 0.9502922321957139, 'params': 23180, 'size_mb_checkpoint': 0.1516437530517578, 'constraints': {'accuracy>=0.90': True, 'latency<=50ms': True, 'size<=5MB': True}} {'frontend_b1_1thread_ms': 0.7362999895121902, 'network_b1_1thread_ms': 4.4163999846205115, 'end_to_end_b1_1thread_ms': 4.108449997147545, 'end_to_end_b1_1thread_p90_ms': 8.934829954523595, 'end_to_end_b32_6threads_ms': 146.31779998308048, 'protocol': 'CPU, raw 1 s waveform in (log-mel included), 10 warm-up + 50 timed runs, median; batch 1 with 1 thread, batch 32 with 6 threads'}

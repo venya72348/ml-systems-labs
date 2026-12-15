@@ -1,0 +1,92 @@
+{
+  "protocol": {
+    "threads": 1,
+    "batch": 1,
+    "warmup": 10,
+    "reps": 100,
+    "repeats": 3,
+    "priority": "128",
+    "seed": 42,
+    "statistic": "median across repeats of each per-repeat percentile",
+    "input": "test clip #436 (raw 16 kHz waveform, log-mel included)"
+  },
+  "latency": {
+    "end_to_end": {
+      "p50_ms": 3.04619999951683,
+      "p95_ms": 3.8298200292047113,
+      "p99_ms": 4.458002990577371,
+      "mean_ms": 3.181003002100624,
+      "max_ms": 4.715699993539602,
+      "p50_ms_min_max": [
+        2.9398000333458185,
+        3.265050007030368
+      ],
+      "p99_ms_min_max": [
+        3.715095967636446,
+        6.085983022931039
+      ]
+    },
+    "frontend": {
+      "p50_ms": 0.4246500029694289,
+      "p95_ms": 0.5832050053868442,
+      "p99_ms": 0.6649749906500807,
+      "mean_ms": 0.45635399757884443,
+      "max_ms": 0.7813000120222569,
+      "p50_ms_min_max": [
+        0.42260001646354795,
+        0.43200000072829425
+      ],
+      "p99_ms_min_max": [
+        0.5652759940130638,
+        1.5940859972033672
+      ]
+    },
+    "network": {
+      "p50_ms": 2.9400500061456114,
+      "p95_ms": 3.2521350192837417,
+      "p99_ms": 3.5008939582621705,
+      "mean_ms": 2.972476999857463,
+      "max_ms": 4.238300025463104,
+      "p50_ms_min_max": [
+        2.5228999729733914,
+        2.945549989817664
+      ],
+      "p99_ms_min_max": [
+        3.478871005354453,
+        3.8994469930185054
+      ]
+    }
+  },
+  "frontend_share_of_p50": 0.1394031918576536,
+  "params": 23180,
+  "size_mb_checkpoint": 0.1516437530517578,
+  "constraints": {
+    "latency_ms_max": 50,
+    "size_mb_max": 5,
+    "latency_p50_ok": true,
+    "latency_p99_ok": true,
+    "size_ok": true
+  },
+  "conditions": {
+    "time": "2026-12-15 15:31:38",
+    "ac_power": true,
+    "battery_percent": 100,
+    "power_plan": "Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)",
+    "cpu_load_percent_1s_before": 8.4,
+    "cpu_freq_mhz_current": 2208.0,
+    "cpu_freq_mhz_max": 2208.0,
+    "ram_used_percent": 69.9,
+    "torch_threads": 1
+  },
+  "conditions_at_end": {
+    "time": "2026-12-15 15:31:42",
+    "ac_power": true,
+    "battery_percent": 100,
+    "power_plan": "Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)",
+    "cpu_load_percent_1s_before": 3.2,
+    "cpu_freq_mhz_current": 2208.0,
+    "cpu_freq_mhz_max": 2208.0,
+    "ram_used_percent": 69.9,
+    "torch_threads": 1
+  }
+}

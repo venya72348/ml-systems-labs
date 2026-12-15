@@ -1,0 +1,13 @@
+D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2026-12-15 14:21:36,377 INFO ingest: 105829 clips, 35 words, 2618 speakers; manifest sha256 986f001e18e0dfe9
+2026-12-15 14:21:36,534 INFO split train: 30769 keyword clips, unknown 3077 of 54074, silence 3077
+2026-12-15 14:21:36,559 INFO split val: 3703 keyword clips, unknown 370 of 6278, silence 370
+2026-12-15 14:21:36,582 INFO split test: 4074 keyword clips, unknown 407 of 6931, silence 407
+2026-12-15 14:21:37,000 INFO noise: 6 files, 399.4 s total, cut [0.8, 0.1, 0.1] per file
+2026-12-15 14:27:17,671 INFO wrote train: 36923 clips
+2026-12-15 14:28:00,318 INFO wrote val: 4443 clips
+2026-12-15 14:28:54,120 INFO wrote test: 4888 clips
+2026-12-15 14:28:54,461 INFO validation: PASS {'sample_rate_16k': {'violations': 0}, 'mono': {'violations': 0}, 'longer_than_1s': {'count': 0, 'action': 'trimmed to 1 s'}, 'shorter_than_1s': {'count': 3969, 'share': 0.09360849056603773, 'action': 'zero-padded at the end'}, 'near_silent_keyword_clips': {'count': 0, 'threshold_rms': 0.001, 'action': 'reported, kept (label noise candidates)'}, 'clipped_clips': {'count': 1681, 'action': 'reported, kept'}, 'speaker_overlap': {'train-val': 0, 'train-test': 0, 'val-test': 0}, 'identical_audio_across_splits': {'train-val': 0, 'train-test': 0, 'val-test': 0}, 'identical_audio_within_train': 713}
+2026-12-15 14:28:59,399 INFO log-mel stats (train only): {'mean': -6.051924705505371, 'std': 4.908147811889648, 'clips': 3000, 'source': 'train only'}
+2026-12-15 14:29:04,989 INFO done; hashes in results/processed_data.yaml

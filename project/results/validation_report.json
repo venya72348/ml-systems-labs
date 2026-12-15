@@ -11,8 +11,8 @@
       "action": "trimmed to 1 s"
     },
     "shorter_than_1s": {
-      "count": 2533,
-      "share": 0.09451492537313433,
+      "count": 3969,
+      "share": 0.09360849056603773,
       "action": "zero-padded at the end"
     },
     "near_silent_keyword_clips": {
@@ -21,7 +21,7 @@
       "action": "reported, kept (label noise candidates)"
     },
     "clipped_clips": {
-      "count": 1141,
+      "count": 1681,
       "action": "reported, kept"
     },
     "speaker_overlap": {
@@ -34,59 +34,71 @@
       "train-test": 0,
       "val-test": 0
     },
-    "identical_audio_within_train": 394
+    "identical_audio_within_train": 713
   },
   "class_counts": {
     "train": {
+      "yes": 3228,
+      "no": 3130,
       "up": 2948,
       "down": 3134,
       "left": 3037,
       "right": 3019,
+      "on": 3086,
+      "off": 2970,
       "stop": 3111,
       "go": 3106,
-      "_silence_": 3059,
-      "_unknown_": 3059
+      "_silence_": 3077,
+      "_unknown_": 3077
     },
     "val": {
+      "yes": 397,
+      "no": 406,
       "up": 350,
       "down": 377,
       "left": 352,
       "right": 363,
+      "on": 363,
+      "off": 373,
       "stop": 350,
       "go": 372,
-      "_silence_": 361,
-      "_unknown_": 361
+      "_silence_": 370,
+      "_unknown_": 370
     },
     "test": {
+      "yes": 419,
+      "no": 405,
       "up": 425,
       "down": 406,
       "left": 412,
       "right": 396,
+      "on": 396,
+      "off": 402,
       "stop": 411,
       "go": 402,
-      "_silence_": 409,
-      "_unknown_": 409
+      "_silence_": 407,
+      "_unknown_": 407
     }
   },
   "status": "PASS",
   "split_info": {
     "train": {
-      "keyword_clips": 18355,
-      "unknown_available": 66488,
-      "unknown_used": 3059,
-      "silence": 3059
+      "keyword_clips": 30769,
+      "unknown_available": 54074,
+      "unknown_used": 3077,
+      "silence": 3077
     },
     "val": {
-      "keyword_clips": 2164,
-      "unknown_available": 7817,
-      "unknown_used": 361,
-      "silence": 361
+      "keyword_clips": 3703,
+      "unknown_available": 6278,
+      "unknown_used": 370,
+      "silence": 370
     },
     "test": {
-      "keyword_clips": 2452,
-      "unknown_available": 8553,
-      "unknown_used": 409,
-      "silence": 409
+      "keyword_clips": 4074,
+      "unknown_available": 6931,
+      "unknown_used": 407,
+      "silence": 407
     }
   },
   "dataset": {

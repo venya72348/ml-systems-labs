@@ -1,0 +1,63 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "cpu_logical": 12,
+  "cpu_physical": 6,
+  "ram_gb": 15.9,
+  "python": "3.11.8",
+  "torch": "2.3.1+cu121",
+  "torch_threads": 6,
+  "onnx": "1.16.1",
+  "onnxruntime": "1.18.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "numpy": "1.26.4",
+  "machine": "AMD64",
+  "mkl_available": true,
+  "mkldnn_available": true,
+  "torch_parallel_info": [
+    "ATen/Parallel:",
+    "at::get_num_threads() : 6",
+    "at::get_num_interop_threads() : 12",
+    "OpenMP 2019",
+    "omp_get_max_threads() : 6",
+    "Intel(R) oneAPI Math Kernel Library Version 2021.4-Product Build 20210904 for Intel(R) 64 architecture applications",
+    "mkl_get_max_threads() : 6",
+    "Intel(R) MKL-DNN v3.3.6 (Git Hash 86e6af5974177e513fd3fee58425e1063e7f1361)"
+  ],
+  "load_checks": [
+    {
+      "step": "bench.py",
+      "time": "2026-12-15 15:31:37",
+      "window_s": 3.0,
+      "total_cpu_percent": 7.2,
+      "msmpeng_cpu_percent": 0.0,
+      "top_processes": [
+        {
+          "name": "ide.exe",
+          "cpu_percent": 1.4
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 1.3
+        },
+        {
+          "name": "python.exe",
+          "cpu_percent": 1.0
+        },
+        {
+          "name": "dwm.exe",
+          "cpu_percent": 0.9
+        },
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 0.4
+        }
+      ],
+      "ac_power": true,
+      "quiet": false
+    }
+  ]
+}

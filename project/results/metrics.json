@@ -1,0 +1,137 @@
+{
+  "model": "DS-CNN-S (64 ch, 4 DS blocks) + log-mel front-end, FP32",
+  "test_accuracy": 0.9502864157119476,
+  "test_loss": 0.309399276971817,
+  "test_macro_f1": 0.9502922321957139,
+  "per_class_accuracy": {
+    "yes": 0.954653937947494,
+    "no": 0.9703703703703703,
+    "up": 0.9552941176470588,
+    "down": 0.9113300492610837,
+    "left": 0.9805825242718447,
+    "right": 0.9646464646464646,
+    "on": 0.9393939393939394,
+    "off": 0.9129353233830846,
+    "stop": 0.9732360097323601,
+    "go": 0.9552238805970149,
+    "_silence_": 1.0,
+    "_unknown_": 0.8845208845208845
+  },
+  "best_val_accuracy": 0.9502588510513306,
+  "params": 23180,
+  "size_mb_checkpoint": 0.1516437530517578,
+  "size_mb_state_dict": 0.1509723663330078,
+  "latency": {
+    "frontend_b1_1thread_ms": 0.7362999895121902,
+    "network_b1_1thread_ms": 4.4163999846205115,
+    "end_to_end_b1_1thread_ms": 4.108449997147545,
+    "end_to_end_b1_1thread_p90_ms": 8.934829954523595,
+    "end_to_end_b32_6threads_ms": 146.31779998308048,
+    "protocol": "CPU, raw 1 s waveform in (log-mel included), 10 warm-up + 50 timed runs, median; batch 1 with 1 thread, batch 32 with 6 threads"
+  },
+  "constraints": {
+    "accuracy>=0.90": true,
+    "latency<=50ms": true,
+    "size<=5MB": true
+  },
+  "training": {
+    "epochs_run": 22,
+    "best_epoch": 16,
+    "best_val_acc": 0.9502588510513306,
+    "amp": true,
+    "device": "NVIDIA GeForce GTX 1050 Ti",
+    "train_time_s": 783.2262803999474,
+    "early_stopped": true
+  },
+  "dataset": {
+    "name": "Google Speech Commands v2",
+    "classes": [
+      "yes",
+      "no",
+      "up",
+      "down",
+      "left",
+      "right",
+      "on",
+      "off",
+      "stop",
+      "go",
+      "_silence_",
+      "_unknown_"
+    ],
+    "split": "official validation_list.txt / testing_list.txt, train = rest (speaker-disjoint)",
+    "class_counts": {
+      "train": {
+        "yes": 3228,
+        "no": 3130,
+        "up": 2948,
+        "down": 3134,
+        "left": 3037,
+        "right": 3019,
+        "on": 3086,
+        "off": 2970,
+        "stop": 3111,
+        "go": 3106,
+        "_silence_": 3077,
+        "_unknown_": 3077
+      },
+      "val": {
+        "yes": 397,
+        "no": 406,
+        "up": 350,
+        "down": 377,
+        "left": 352,
+        "right": 363,
+        "on": 363,
+        "off": 373,
+        "stop": 350,
+        "go": 372,
+        "_silence_": 370,
+        "_unknown_": 370
+      },
+      "test": {
+        "yes": 419,
+        "no": 405,
+        "up": 425,
+        "down": 406,
+        "left": 412,
+        "right": 396,
+        "on": 396,
+        "off": 402,
+        "stop": 411,
+        "go": 402,
+        "_silence_": 407,
+        "_unknown_": 407
+      }
+    },
+    "split_info": {
+      "train": {
+        "keyword_clips": 30769,
+        "unknown_available": 54074,
+        "unknown_used": 3077,
+        "silence": 3077
+      },
+      "val": {
+        "keyword_clips": 3703,
+        "unknown_available": 6278,
+        "unknown_used": 370,
+        "silence": 370
+      },
+      "test": {
+        "keyword_clips": 4074,
+        "unknown_available": 6931,
+        "unknown_used": 407,
+        "silence": 407
+      }
+    },
+    "validation_status": "PASS",
+    "manifest_sha256": "986f001e18e0dfe9480403282ac83a4339a18644b02f3874a2ae686526fb40ca"
+  },
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "cpu_physical": 6,
+    "torch": "2.3.1+cu121",
+    "train_device": "NVIDIA GeForce GTX 1050 Ti"
+  },
+  "seed": 42
+}
