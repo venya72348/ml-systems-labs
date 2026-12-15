@@ -11,3 +11,25 @@ emissions.csv
 # Lab 8: regenerable model binaries (sizes are recorded in results/variants/*.json)
 lab08/results/models/
 lab08/results/onnx/
+
+# Lab 9: regenerable ONNX export of the benchmark model
+lab09/results/onnx/
+
+# Lab 10 / KWS project: live request logs (a demo log is kept in lab10/results/) and regenerable Locust payloads
+lab10/logs/
+lab10/results/locust_payloads.json
+# copy of the tracked lab07/models/baseline.pt made by lab10/src/export_model.py (the served artifact is baseline.onnx, kept in git for CI and Docker)
+lab10/models/baseline.pt
+project/logs/
+# Labs 9/10: regenerable run logs and data (rebuilt by the scripts; the READMEs cite only the kept summaries)
+lab09/results/*_stdout.log
+lab10/results/*_stdout.log
+lab10/results/docker_build.log
+lab10/results/demo_requests.jsonl
+lab10/results/drift_reference.json
+lab10/results/locust/*_stats_history.csv
+lab10/results/locust/*_exceptions.csv
+lab10/results/locust/*_failures.csv
+lab10/results/locust/warmup_*
+# KWS project: regenerable run logs (rebuilt by data_pipeline.py / train.py)
+project/results/*.log

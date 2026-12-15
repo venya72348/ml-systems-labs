@@ -1,0 +1,55 @@
+# Lab 10 configuration (deployment and MLOps). Paths relative to lab10/.
+seed: 42
+
+model:                         # final artifact = the Lab 9 model: Lab 7/8 FP32 baseline CNN, served by ONNX Runtime
+  source_checkpoint: ../lab07/models/baseline.pt   # copied to models/ by src/export_model.py
+  checkpoint: models/baseline.pt
+  onnx: models/baseline.onnx
+  card: models/model_card.json                     # sha256 of both files, accuracy, schema (written by export_model.py)
+  opset: 17
+  ort_threads: 6               # same as the Lab 9 protocol, so the offline numbers are comparable
+
+schema:                        # input: 28 x 28 grayscale, float32, NORMALISED with the training constants
+  height: 28
+  width: 28
+  # Training normalisation of Labs 3-9 (lab07/src/common.py: x/255, then (x - 0.2860) / 0.3530).
+  # A valid normalised pixel therefore lies in [(0 - mean) / std, (1 - mean) / std] = [-0.8102, 2.0227].
+  mean: 0.2860
+  std: 0.3530
+  range_tolerance: 1.0e-3      # slack for float rounding at the two ends of the range
+  classes: [T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot]
+
+regression:
+  n_images: 1000               # fixed subset of the 10k test set, chosen with the seed
+  seed: 42
+  lab08_accuracy: 0.9322       # lab08/results/variants_table.csv, row fp32_baseline (checked by the test)
+  margin: 0.02
+  threshold: 0.9122            # = lab08_accuracy - margin
+
+data:
+  root: ../data                # torchvision FashionMNIST (downloaded on first use; git-ignored)
+
+logging:
+  path: logs/requests.jsonl    # overridden by the LAB10_LOG environment variable
+  hist_bins: 10                # per-request pixel histogram over the valid range (for PSI), no raw pixels logged
+
+drift:
+  reference_sample: 5000       # training images used as the reference distribution
+  window: 300                  # requests per monitoring window (per simulated scenario)
+  ks_p_alert: 0.01             # alert if a KS test gives p < 0.01 ...
+  psi_alert: 0.2               # ... or any PSI > 0.2
+  psi_bins: 10                 # quantile bins of the reference (per-image features)
+  scenarios:                   # applied to RAW [0, 1] pixels before normalisation, then clipped to [0, 1]
+    no_drift: {}
+    brightness_mild: {brightness: 0.05}
+    brightness: {brightness: 0.25}
+    gaussian_noise: {noise_std: 0.2}
+    inversion: {invert: true}
+
+load_test:
+  host: 127.0.0.1
+  port: 8010
+  users: [1, 10, 50, 100]
+  duration_s: 30
+  warmup_s: 10                 # one 1-user run before the measured runs, discarded
+  payload_images: 200          # distinct test images the Locust users cycle through

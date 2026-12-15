@@ -1,0 +1,36 @@
+{
+  "service": {
+    "status": "ok",
+    "model_version": "f1b24ec3e787",
+    "model_sha256": "f1b24ec3e7877cb51c7aa00b1c202665e809efdeb5cdabf12a55fd833046f59c",
+    "uptime_s": 0.4
+  },
+  "server_priority": "128",
+  "locust_priority": "high",
+  "reset_stats_after_ramp": true,
+  "offline_lab09_pooled_b1": {
+    "pytorch": {
+      "n": 1000,
+      "p50_ms": 1.9332499941810966,
+      "p95_ms": 2.4982400413136925,
+      "p99_ms": 2.7761310077039525,
+      "mean_ms": 1.9379974995972589,
+      "std_ms": 0.33949574459305765,
+      "min_ms": 1.3000000035390258,
+      "max_ms": 6.166700040921569
+    },
+    "onnxruntime": {
+      "n": 1000,
+      "p50_ms": 0.3758000093512237,
+      "p95_ms": 0.48870499595068395,
+      "p99_ms": 0.5218510149279609,
+      "mean_ms": 0.38230690063210204,
+      "std_ms": 0.04551292266462002,
+      "min_ms": 0.3063000040128827,
+      "max_ms": 0.6073000258766115
+    }
+  },
+  "duration_s": 30,
+  "workers": 1,
+  "ort_threads": 6
+}

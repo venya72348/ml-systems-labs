@@ -1,0 +1,74 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.8, pytest-8.2.2, pluggy-1.6.0 -- D:\Vistula\ai\.venv\Scripts\python.exe
+rootdir: D:\Vistula\ai
+plugins: anyio-4.15.1
+collecting ... collected 51 items
+
+lab10/tests/test_api.py::test_health PASSED
+lab10/tests/test_api.py::test_model_file_matches_model_card PASSED
+lab10/tests/test_api.py::test_predict_valid PASSED
+lab10/tests/test_api.py::test_predict_accepts_integers PASSED
+lab10/tests/test_api.py::test_predict_wrong_shape_is_400[image0] PASSED
+lab10/tests/test_api.py::test_predict_wrong_shape_is_400[image1] PASSED
+lab10/tests/test_api.py::test_predict_wrong_shape_is_400[image2] PASSED
+lab10/tests/test_api.py::test_predict_wrong_shape_is_400[image3] PASSED
+lab10/tests/test_api.py::test_predict_wrong_shape_message PASSED
+lab10/tests/test_api.py::test_predict_out_of_range_is_400[5.0] PASSED
+lab10/tests/test_api.py::test_predict_out_of_range_is_400[-3.0] PASSED
+lab10/tests/test_api.py::test_predict_out_of_range_is_400[255] PASSED
+lab10/tests/test_api.py::test_predict_non_numeric_is_400[abc] PASSED
+lab10/tests/test_api.py::test_predict_non_numeric_is_400[0.5] PASSED
+lab10/tests/test_api.py::test_predict_non_numeric_is_400[None] PASSED
+lab10/tests/test_api.py::test_predict_non_numeric_is_400[bad3] PASSED
+lab10/tests/test_api.py::test_predict_non_numeric_is_400[bad4] PASSED
+lab10/tests/test_api.py::test_predict_non_numeric_is_400[True] PASSED
+lab10/tests/test_api.py::test_predict_nan_is_400 PASSED
+lab10/tests/test_api.py::test_predict_missing_field_and_extra_field_are_400 PASSED
+lab10/tests/test_api.py::test_predict_malformed_json_is_400 PASSED
+lab10/tests/test_api.py::test_every_prediction_is_logged PASSED
+lab10/tests/test_drift.py::test_psi_identical_is_zero PASSED
+lab10/tests/test_drift.py::test_psi_grows_with_shift PASSED
+lab10/tests/test_drift.py::test_no_alert_on_same_distribution PASSED
+lab10/tests/test_drift.py::test_alert_on_shift PASSED
+lab10/tests/test_drift.py::test_retrain_after_three_consecutive_alert_days PASSED
+lab10/tests/test_drift.py::test_retrain_on_accuracy_drop PASSED
+lab10/tests/test_preprocessing.py::test_normalisation_constants_match_training PASSED
+lab10/tests/test_preprocessing.py::test_normalize_raw_uint8_and_float_agree PASSED
+lab10/tests/test_preprocessing.py::test_normalize_raw_end_points PASSED
+lab10/tests/test_preprocessing.py::test_denormalize_inverts_normalize PASSED
+lab10/tests/test_preprocessing.py::test_validate_accepts_valid_image_and_reshapes PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_wrong_shape[shape0] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_wrong_shape[shape1] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_wrong_shape[shape2] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_wrong_shape[shape3] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_wrong_shape[shape4] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_non_finite[nan] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_non_finite[inf] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_non_finite[-inf] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_out_of_range[-1.0] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_out_of_range[2.1] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_out_of_range[255.0] PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_unnormalised_raw_pixels PASSED
+lab10/tests/test_preprocessing.py::test_validate_rejects_non_numeric PASSED
+lab10/tests/test_preprocessing.py::test_pixel_histogram_counts_every_pixel PASSED
+lab10/tests/test_preprocessing.py::test_softmax_is_a_distribution PASSED
+lab10/tests/test_regression.py::test_threshold_comes_from_lab08 PASSED
+lab10/tests/test_regression.py::test_accuracy_on_fixed_1000_images accuracy on 1000 fixed test images: 0.9360 (threshold 0.9122)
+PASSED
+lab10/tests/test_regression.py::test_api_and_runtime_agree PASSED
+
+============================== warnings summary ===============================
+lab10/tests/test_api.py::test_health
+  D:\Vistula\ai\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+lab10/tests/test_api.py::test_health
+  D:\Vistula\ai\.venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+lab10/tests/test_regression.py::test_accuracy_on_fixed_1000_images
+  D:\Vistula\ai\.venv\Lib\site-packages\torch\cuda\__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+    import pynvml  # type: ignore[import]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 51 passed, 3 warnings in 22.05s =======================

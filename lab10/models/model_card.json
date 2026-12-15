@@ -1,0 +1,52 @@
+{
+  "name": "fashion-mnist-cnn-baseline",
+  "version": "f1b24ec3e787",
+  "created": "2026-12-15",
+  "source": "lab07/models/baseline.pt (Lab 7 FP32 baseline, Net([32, 64, 128, 144])); Lab 8 Cloud choice, Lab 9 benchmark model",
+  "files": {
+    "onnx": {
+      "path": "models/baseline.onnx",
+      "sha256": "f1b24ec3e7877cb51c7aa00b1c202665e809efdeb5cdabf12a55fd833046f59c",
+      "bytes": 3991491
+    },
+    "checkpoint": {
+      "path": "models/baseline.pt",
+      "sha256": "1e3ac627edffcaa2b5673130e5b0e76a15c4370ba6cd136d7731dcb87a7ad709",
+      "bytes": 3993542
+    }
+  },
+  "params": 997434,
+  "runtime": "onnxruntime CPUExecutionProvider, opset 17",
+  "test_accuracy_onnxruntime_10k": 0.9322,
+  "max_abs_logit_diff_vs_pytorch_256": 5.7220458984375e-06,
+  "input_schema": {
+    "shape": [
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "normalisation": "(x/255 - 0.286) / 0.353",
+    "valid_range": [
+      -0.8102,
+      2.0227
+    ]
+  },
+  "output_schema": {
+    "probabilities": "10 floats, softmax, sum 1",
+    "label": "argmax 0..9",
+    "classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  },
+  "python": "3.11.8",
+  "torch": "2.3.1+cu121"
+}

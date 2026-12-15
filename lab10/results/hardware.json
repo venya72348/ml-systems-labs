@@ -1,0 +1,217 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "cpu_logical": 12,
+  "cpu_physical": 6,
+  "ram_gb": 15.9,
+  "python": "3.11.8",
+  "torch": "2.3.1+cu121",
+  "onnx": "1.16.1",
+  "onnxruntime": "1.18.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "numpy": "1.26.4",
+  "machine": "AMD64",
+  "mkl_available": true,
+  "mkldnn_available": true,
+  "torch_parallel_info": [
+    "ATen/Parallel:",
+    "at::get_num_threads() : 6",
+    "at::get_num_interop_threads() : 12",
+    "OpenMP 2019",
+    "omp_get_max_threads() : 6",
+    "Intel(R) oneAPI Math Kernel Library Version 2021.4-Product Build 20210904 for Intel(R) 64 architecture applications",
+    "mkl_get_max_threads() : 6",
+    "Intel(R) MKL-DNN v3.3.6 (Git Hash 86e6af5974177e513fd3fee58425e1063e7f1361)"
+  ],
+  "load_checks": [
+    {
+      "step": "export_model.py",
+      "time": "2026-12-15 15:27:35",
+      "window_s": 3.0,
+      "total_cpu_percent": 41.8,
+      "msmpeng_cpu_percent": 17.8,
+      "top_processes": [
+        {
+          "name": "MsMpEng.exe",
+          "cpu_percent": 17.8
+        },
+        {
+          "name": "python.exe",
+          "cpu_percent": 1.4
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.7
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.5
+        },
+        {
+          "name": "dwm.exe",
+          "cpu_percent": 0.5
+        }
+      ],
+      "ac_power": true,
+      "quiet": false
+    },
+    {
+      "step": "pytest",
+      "time": "2026-12-15 15:27:42",
+      "window_s": 3.0,
+      "total_cpu_percent": 3.7,
+      "msmpeng_cpu_percent": 0.1,
+      "top_processes": [
+        {
+          "name": "python.exe",
+          "cpu_percent": 0.9
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.9
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.7
+        },
+        {
+          "name": "System",
+          "cpu_percent": 0.4
+        },
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 0.3
+        }
+      ],
+      "ac_power": true,
+      "quiet": true
+    },
+    {
+      "step": "load_test.py",
+      "time": "2026-12-15 15:28:01",
+      "window_s": 3.0,
+      "total_cpu_percent": 9.0,
+      "msmpeng_cpu_percent": 4.5,
+      "top_processes": [
+        {
+          "name": "MsMpEng.exe",
+          "cpu_percent": 4.5
+        },
+        {
+          "name": "python.exe",
+          "cpu_percent": 0.9
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.8
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.6
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.5
+        }
+      ],
+      "ac_power": true,
+      "quiet": false
+    },
+    {
+      "step": "drift.py --simulate",
+      "time": "2026-12-15 15:30:46",
+      "window_s": 3.0,
+      "total_cpu_percent": 22.8,
+      "msmpeng_cpu_percent": 0.8,
+      "top_processes": [
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 5.1
+        },
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 3.5
+        },
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 2.3
+        },
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 1.1
+        },
+        {
+          "name": "python.exe",
+          "cpu_percent": 1.1
+        }
+      ],
+      "ac_power": true,
+      "quiet": false
+    },
+    {
+      "step": "pytest",
+      "time": "2026-12-15 15:51:28",
+      "window_s": 3.0,
+      "total_cpu_percent": 2.2,
+      "msmpeng_cpu_percent": 0.0,
+      "top_processes": [
+        {
+          "name": "python.exe",
+          "cpu_percent": 1.2
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.3
+        },
+        {
+          "name": "dwm.exe",
+          "cpu_percent": 0.3
+        },
+        {
+          "name": "conhost.exe",
+          "cpu_percent": 0.3
+        },
+        {
+          "name": "chrome.exe",
+          "cpu_percent": 0.1
+        }
+      ],
+      "ac_power": true,
+      "quiet": true
+    },
+    {
+      "step": "drift.py --simulate",
+      "time": "2026-12-15 15:52:01",
+      "window_s": 3.0,
+      "total_cpu_percent": 7.1,
+      "msmpeng_cpu_percent": 0.8,
+      "top_processes": [
+        {
+          "name": "taskhostw.exe",
+          "cpu_percent": 2.0
+        },
+        {
+          "name": "svchost.exe",
+          "cpu_percent": 1.5
+        },
+        {
+          "name": "python.exe",
+          "cpu_percent": 1.1
+        },
+        {
+          "name": "MsMpEng.exe",
+          "cpu_percent": 0.8
+        },
+        {
+          "name": "ide.exe",
+          "cpu_percent": 0.2
+        }
+      ],
+      "ac_power": true,
+      "quiet": false
+    }
+  ]
+}

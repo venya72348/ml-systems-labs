@@ -1,0 +1,18 @@
+{
+  "image": "lab10-fmnist:latest",
+  "health": {
+    "status": "ok",
+    "model_version": "f1b24ec3e787",
+    "model_sha256": "f1b24ec3e7877cb51c7aa00b1c202665e809efdeb5cdabf12a55fd833046f59c",
+    "uptime_s": 9.4
+  },
+  "predict_test_image_0": {
+    "label": 9,
+    "class_name": "Ankle boot",
+    "true_label": 9
+  },
+  "bad_input_status": 400,
+  "image_size_inspect_bytes": 120535685,
+  "image_size_ls": "531MB",
+  "base": "python:3.11-slim, serving deps only (requirements-serve.txt: numpy, onnxruntime, fastapi, pydantic, uvicorn, PyYAML), no torch"
+}

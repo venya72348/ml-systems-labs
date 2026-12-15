@@ -31,3 +31,7 @@ PyYAML==6.0.3
 #   pip install torchaudio==2.3.1+cu121 --index-url https://download.pytorch.org/whl/cu121
 torchaudio==2.3.1
 soundfile==0.12.1
+# KWS project, Ukrainian data exploration (project/src/ua_explore.py, metadata only)
+huggingface_hub==0.36.2
+# Lab 10 service: strict input validation was tested with this Pydantic version
+pydantic==2.13.5

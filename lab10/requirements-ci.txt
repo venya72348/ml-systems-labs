@@ -1,0 +1,11 @@
+# Lab 10 test dependencies for CI (versions = requirements.txt). torch / torchvision come from the
+# CPU wheel index in a separate step (.github/workflows/lab10-ci.yml); they are only needed to
+# download Fashion-MNIST with torchvision for the regression test.
+numpy==1.26.4
+scipy==1.13.1
+onnxruntime==1.18.0
+fastapi==0.111.0
+pydantic==2.13.5
+httpx==0.27.0
+pytest==8.2.2
+PyYAML==6.0.3

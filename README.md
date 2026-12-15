@@ -31,10 +31,27 @@ python lab07/src/run_all.py          # Lab 7: see lab07/README.md
 python lab08/src/run_all.py          # Lab 8: see lab08/README.md
 ```
 
+## Lab 9 (benchmarking, CPU)
+
+```
+python lab09/src/run_all.py          # Lab 9: see lab09/PROTOCOL.md and lab09/README.md (on AC power, other apps closed)
+```
+
+## Lab 10 (deployment and MLOps)
+
+```
+python lab10/src/run_all.py          # Lab 10: export, pytest, Locust load test, drift demo; see lab10/README.md
+pytest lab10/tests                   # the tests that CI runs (.github/workflows/lab10-ci.yml)
+uvicorn app:app --app-dir lab10/src --port 8010     # run the service
+```
+
 ## Individual project: keyword spotting (Speech Commands v2)
 
 ```
 pip install torchaudio==2.3.1+cu121 --index-url https://download.pytorch.org/whl/cu121
 python project/src/data_pipeline.py  # download/extract the dataset first, see project/README.md
 python project/src/train.py          # trains the DS-CNN baseline (GPU + AMP), writes project/results/metrics.json
+python project/src/bench.py          # Lab 9 protocol latency vs the proposal constraints
+uvicorn serve:app --app-dir project/src --port 8020   # deployed prototype (Lab 10 milestone)
+pytest project/tests
 ```
