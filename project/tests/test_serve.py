@@ -1,5 +1,5 @@
 """Tests of the KWS serving prototype (project/src/serve.py) with FastAPI's TestClient.
-Needs the trained checkpoint project/models/kws_dscnn_fp32.pt (python project/src/train.py)."""
+Needs the served checkpoint project/models/kws_dscnn_fp32_hardened.pt (see project/HARDENING.md)."""
 import io
 import json
 import sys
@@ -11,7 +11,7 @@ import soundfile as sf
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
-CKPT = SRC.parent / "models" / "kws_dscnn_fp32.pt"
+CKPT = SRC.parent / "models" / "kws_dscnn_fp32_hardened.pt"   # the served checkpoint (serve.CKPT)
 pytestmark = pytest.mark.skipif(not CKPT.exists(), reason="trained KWS checkpoint missing (run train.py)")
 
 

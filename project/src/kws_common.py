@@ -132,6 +132,10 @@ class ClipDataset(torch.utils.data.Dataset):
             a = cfg["augment"]
             self.shift = int(cfg["dataset"]["sample_rate"] * a["time_shift_ms"] / 1000)
             self.p_noise, self.g_max = a["noise_prob"], a["noise_gain_max"]
+            # hardening (HARDENING.md), off unless set: noise mixed at an SNR drawn from snr_db [lo, hi]
+            # instead of a fixed gain range, and a random volume gain (log-uniform in gain_range, prob gain_prob)
+            self.snr = a.get("snr_db")
+            self.gain_range, self.p_gain = a.get("gain_range"), a.get("gain_prob", 0.0)
 
     def __len__(self):
         return len(self.y)
@@ -150,9 +154,17 @@ class ClipDataset(torch.utils.data.Dataset):
                     w[:s] = 0
                 else:
                     w[s:] = 0
+            if self.gain_range and np.random.rand() < self.p_gain:
+                lo, hi = np.log(self.gain_range[0]), np.log(self.gain_range[1])
+                w = w * float(np.exp(np.random.uniform(lo, hi)))
             if np.random.rand() < self.p_noise:
                 j = np.random.randint(0, len(self.noise) - len(w))
-                w = w + np.random.uniform(0, self.g_max) * self.noise[j:j + len(w)]
+                nz = self.noise[j:j + len(w)]
+                if self.snr:
+                    ps, pn = float(np.mean(w ** 2)) + 1e-10, float(np.mean(nz ** 2)) + 1e-10
+                    w = w + np.sqrt(ps / pn / 10 ** (np.random.uniform(*self.snr) / 10)) * nz
+                else:
+                    w = w + np.random.uniform(0, self.g_max) * nz
             w = np.clip(w, -1.0, 1.0)
         return torch.from_numpy(np.ascontiguousarray(w, dtype=np.float32)), int(self.y[i])
 

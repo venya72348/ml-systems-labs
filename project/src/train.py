@@ -3,6 +3,8 @@
     python project/src/data_pipeline.py     # once, builds the arrays
     python project/src/train.py             # trains (skipped if models/kws_dscnn_fp32.pt exists), evaluates
     python project/src/train.py --force     # retrain
+    KWS_CFG=project/configs/kws_hardened.yaml python project/src/train.py --tag hardened --init kws_dscnn_fp32.pt
+                                            # variant: models/kws_dscnn_fp32_<tag>.pt, results in results/<tag>/
 
 Training: GPU if available, mixed precision (AMP, fp16 autocast for the network; the log-mel
 front-end stays FP32), AdamW + cosine, label smoothing, early stopping on validation accuracy
@@ -28,6 +30,7 @@ from kws_common import (KWS, MODELS, RES, ClipDataset, labels, load_cfg, n_param
                         set_seed, time_fn, worker_init)
 
 CKPT = MODELS / "kws_dscnn_fp32.pt"
+OUT = RES                                     # results folder of this run (results/<tag>/ for a variant)
 
 
 def loaders(cfg, proc):
@@ -96,7 +99,7 @@ def train(cfg, model, proc, device):
     info = {"epochs_run": len(hist), "best_epoch": best_ep, "best_val_acc": best, "amp": amp,
             "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
             "train_time_s": time.perf_counter() - t_start, "early_stopped": len(hist) < T["max_epochs"]}
-    pd.DataFrame(hist).to_csv(RES / "train_history.csv", index=False)
+    pd.DataFrame(hist).to_csv(OUT / "train_history.csv", index=False)
     return info
 
 
@@ -140,14 +143,20 @@ def plot(cfg, cm, hist):
         ax[1].plot(hist["epoch"], hist["val_acc"], "s-", label="val acc")
         ax[1].set_xlabel("epoch"); ax[1].grid(alpha=0.3); ax[1].legend(); ax[1].set_title("Training curve")
     fig.tight_layout()
-    fig.savefig(RES / "confusion_and_curve.png", dpi=130)
+    fig.savefig(OUT / "confusion_and_curve.png", dpi=130)
     plt.close(fig)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--init", default="", help="fine-tune: start from this checkpoint in models/ instead of random weights")
+    ap.add_argument("--tag", default="", help="variant name: separate checkpoint and results/<tag>/ (original untouched)")
     args = ap.parse_args()
+    global CKPT, OUT
+    if args.tag:
+        CKPT, OUT = MODELS / f"kws_dscnn_fp32_{args.tag}.pt", RES / args.tag
+        OUT.mkdir(parents=True, exist_ok=True)
     cfg = load_cfg()
     set_seed(cfg["seed"])
     proc = path(cfg, "processed_dir")
@@ -161,8 +170,11 @@ def main():
         train_info = ck["train_info"]
         print(f"loaded {CKPT.name} (training skipped; --force to retrain)")
     else:
+        if args.init:
+            model.load_state_dict(torch.load(MODELS / args.init, map_location="cpu")["state_dict"])
         model.to(device)
         train_info = train(cfg, model, proc, device)
+        train_info["init"] = args.init or "random"
         MODELS.mkdir(parents=True, exist_ok=True)
         torch.save({"state_dict": model.cpu().state_dict(), "labels": labels(cfg), "logmel_stats": stats,
                     "model_cfg": cfg["model"], "features": cfg["features"], "train_info": train_info}, CKPT)
@@ -176,7 +188,7 @@ def main():
     lab = labels(cfg)
     cm = confusion_matrix(yt.numpy(), pred, labels=range(len(lab)))
     acc = float((pred == yt.numpy()).mean())
-    sd_path = RES / "_state_dict_only.pt"
+    sd_path = OUT / "_state_dict_only.pt"
     torch.save(model.state_dict(), sd_path)
     size_sd = sd_path.stat().st_size / 2**20
     sd_path.unlink()
@@ -184,7 +196,7 @@ def main():
     val = read_json(RES / "validation_report.json")
     C = cfg["constraints"]
     size_mb = CKPT.stat().st_size / 2**20
-    hist = pd.read_csv(RES / "train_history.csv") if (RES / "train_history.csv").exists() else None
+    hist = pd.read_csv(OUT / "train_history.csv") if (OUT / "train_history.csv").exists() else None
     metrics = {
         "model": "DS-CNN-S (64 ch, 4 DS blocks) + log-mel front-end, FP32",
         "test_accuracy": acc,
@@ -208,8 +220,10 @@ def main():
                      "torch": torch.__version__, "train_device": train_info["device"]},
         "seed": cfg["seed"],
     }
-    save_json(metrics, RES / "metrics.json")
-    pd.DataFrame(cm, index=lab, columns=lab).to_csv(RES / "confusion_matrix.csv")
+    metrics["checkpoint"] = CKPT.name
+    metrics["augment"] = cfg["augment"]
+    save_json(metrics, OUT / "metrics.json")
+    pd.DataFrame(cm, index=lab, columns=lab).to_csv(OUT / "confusion_matrix.csv")
     plot(cfg, cm, hist)
     print({k: v for k, v in metrics.items() if k in ("test_accuracy", "test_macro_f1", "params", "size_mb_checkpoint",
                                                     "constraints")}, lat, flush=True)

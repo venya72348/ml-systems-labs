@@ -1,6 +1,6 @@
 # Individual project: on-device keyword spotting (English + Ukrainian)
 
-Veniamin Vyrovyi, ID 72348. Proposal: [`../lab06/PROPOSAL.md`](../lab06/PROPOSAL.md). Progress and open decisions: [`STATUS.md`](STATUS.md).
+Veniamin Vyrovyi, ID 72348. Proposal: [`../lab06/PROPOSAL.md`](../lab06/PROPOSAL.md). Progress and open decisions: [`STATUS.md`](STATUS.md). Robustness hardening (Lab 11): [`HARDENING.md`](HARDENING.md).
 
 Current stage: an **English 12-class baseline** on Google Speech Commands v2 (10 keywords + `_silence_` + `_unknown_`), trained, benchmarked against the deployment constraints and served by a FastAPI prototype. The Ukrainian part is at the vocabulary-selection stage. Every number below comes from a file in `results/` written by the scripts in `src/`.
 
@@ -24,6 +24,7 @@ Current stage: an **English 12-class baseline** on Google Speech Commands v2 (10
 | `src/serve.py`, `tests/test_serve.py` | FastAPI prototype (Lab 10 milestone) and its tests |
 | `src/ua_explore.py` | Ukrainian MSWC word and speaker counts → `results/ua_*.csv` |
 | `models/kws_dscnn_fp32.pt` | trained FP32 checkpoint (0.15 MB) |
+| `src/robustness.py`, `configs/kws_hardened.yaml`, `models/kws_dscnn_fp32_hardened.pt` | Lab 11 hardening: corruption test, error slices, the noise/gain-augmented fine-tune that `serve.py` now serves ([`HARDENING.md`](HARDENING.md)) |
 
 ```bash
 .venv\Scripts\activate

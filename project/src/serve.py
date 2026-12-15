@@ -32,7 +32,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from kws_common import KWS, MODELS, PROJ, labels, load_cfg
 
-CKPT = MODELS / "kws_dscnn_fp32.pt"
+CKPT = MODELS / "kws_dscnn_fp32_hardened.pt"      # Lab 11 hardened model (HARDENING.md); original: kws_dscnn_fp32.pt
 SR = 16000
 MIN_SAMPLES, MAX_SAMPLES = 4000, 16000          # 0.25 s .. 1.0 s
 log = logging.getLogger("kws.serve")

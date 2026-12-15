@@ -1,0 +1,17 @@
+# KWS hardening (project/HARDENING.md): overrides of configs/kws.yaml, everything else unchanged.
+#   KWS_CFG=project/configs/kws_hardened.yaml python project/src/train.py --tag hardened --init kws_dscnn_fp32.pt
+# Weakness found by src/robustness.py: real background noise at 0-5 dB SNR and very quiet input (gain x0.1).
+# Fix: the training noise is mixed at a random SNR in [0, 20] dB (the old gain U(0, 0.1) rarely went below
+# ~10 dB on normal-loudness clips), and half of the training clips get a random volume gain in [0.1, 2].
+# Fine-tuned from the original checkpoint for 2 epochs (fast path), not trained from scratch.
+augment:
+  time_shift_ms: 100
+  noise_prob: 0.8
+  noise_gain_max: 0.1        # unused when snr_db is set
+  snr_db: [0, 20]
+  gain_range: [0.1, 2.0]
+  gain_prob: 0.5
+
+train:
+  max_epochs: 2              # fine-tune from models/kws_dscnn_fp32.pt; best-val epoch kept as before
+  lr: 0.001                  # AdamW + cosine over the 2 epochs (original run: 0.003 from scratch)
